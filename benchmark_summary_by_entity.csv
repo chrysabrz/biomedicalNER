@@ -1,0 +1,63 @@
+corpus,granularity,entity_type,is_normalized,normalization_dbs,corpus_has_relations,corpus_relation_types,train_rows,validation_rows,test_rows,hf_dataset,notes
+BC5CDR,document,Chemical,yes,MESH,yes,CID (chemical induces disease),500,500,500,bigbio/bc5cdr (bc5cdr_bigbio_kb),
+BC5CDR,document,Disease,yes,MESH,yes,CID (chemical induces disease),500,500,500,bigbio/bc5cdr (bc5cdr_bigbio_kb),
+BC2GM,sentence,GENE,no,,no,,12500,2500,5000,spyysalo/bc2gm_corpus,IOB-tagged sentences; no document grouping.
+NCBI Disease,document,SpecificDisease,yes,MESH; OMIM,no,,592,100,100,bigbio/ncbi_disease (ncbi_disease_bigbio_kb),Single specific disease (e.g. 'adenomatous polyposis coli').
+NCBI Disease,document,DiseaseClass,yes,MESH; OMIM,no,,592,100,100,bigbio/ncbi_disease (ncbi_disease_bigbio_kb),Disease class or general term (e.g. 'cancer'; 'tumours').
+NCBI Disease,document,CompositeMention,yes,MESH; OMIM,no,,592,100,100,bigbio/ncbi_disease (ncbi_disease_bigbio_kb),One surface mention covering 2+ diseases; multiple normalized IDs.
+NCBI Disease,document,Modifier,yes,MESH; OMIM,no,,592,100,100,bigbio/ncbi_disease (ncbi_disease_bigbio_kb),Disease term used adjectivally on another concept.
+GNormPlus,document,Gene,yes,NCBIGene,no,,432,,262,bigbio/gnormplus (gnormplus_bigbio_kb),Gene and protein mentions both labeled Gene and normalized to NCBI Gene ID.
+GNormPlus,document,FamilyName,no,,no,,432,,262,bigbio/gnormplus (gnormplus_bigbio_kb),Gene family names; not individually normalized.
+GNormPlus,document,DomainMotif,no,,no,,432,,262,bigbio/gnormplus (gnormplus_bigbio_kb),Protein domains and motifs; not normalized.
+BioRED,document,GeneOrGeneProduct,yes,NCBIGene,yes,Association; Positive_Correlation; Negative_Correlation; Bind; Cotreatment; Comparison; Drug_Interaction; Conversion,400,100,100,bigbio/biored (biored_bigbio_kb),
+BioRED,document,DiseaseOrPhenotypicFeature,yes,MESH; OMIM,yes,Association; Positive_Correlation; Negative_Correlation; Bind; Cotreatment; Comparison; Drug_Interaction; Conversion,400,100,100,bigbio/biored (biored_bigbio_kb),
+BioRED,document,ChemicalEntity,yes,MESH,yes,Association; Positive_Correlation; Negative_Correlation; Bind; Cotreatment; Comparison; Drug_Interaction; Conversion,400,100,100,bigbio/biored (biored_bigbio_kb),
+BioRED,document,OrganismTaxon,yes,NCBITaxon,yes,Association; Positive_Correlation; Negative_Correlation; Bind; Cotreatment; Comparison; Drug_Interaction; Conversion,400,100,100,bigbio/biored (biored_bigbio_kb),
+BioRED,document,SequenceVariant,yes,dbSNP; tmVar,yes,Association; Positive_Correlation; Negative_Correlation; Bind; Cotreatment; Comparison; Drug_Interaction; Conversion,400,100,100,bigbio/biored (biored_bigbio_kb),Variants normalized to dbSNP rs IDs or tmVar.
+BioRED,document,CellLine,yes,Cellosaurus,yes,Association; Positive_Correlation; Negative_Correlation; Bind; Cotreatment; Comparison; Drug_Interaction; Conversion,400,100,100,bigbio/biored (biored_bigbio_kb),
+JNLPBA,sentence (token-as-entity),DNA,no,,no,,18546,3856,,bigbio/jnlpba (jnlpba_bigbio_kb),Token-as-entity rows derived from IOB; merge consecutive B-/I- to recover spans.
+JNLPBA,sentence (token-as-entity),RNA,no,,no,,18546,3856,,bigbio/jnlpba (jnlpba_bigbio_kb),Token-as-entity rows derived from IOB; merge consecutive B-/I- to recover spans.
+JNLPBA,sentence (token-as-entity),protein,no,,no,,18546,3856,,bigbio/jnlpba (jnlpba_bigbio_kb),Token-as-entity rows derived from IOB; merge consecutive B-/I- to recover spans.
+JNLPBA,sentence (token-as-entity),cell_line,no,,no,,18546,3856,,bigbio/jnlpba (jnlpba_bigbio_kb),Token-as-entity rows derived from IOB; merge consecutive B-/I- to recover spans.
+JNLPBA,sentence (token-as-entity),cell_type,no,,no,,18546,3856,,bigbio/jnlpba (jnlpba_bigbio_kb),Token-as-entity rows derived from IOB; merge consecutive B-/I- to recover spans.
+MACCROBAT,document,Disease_disorder,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,Training corpus for our MACCROBAT models (d4data; Clinical-AI-Apollo); not yet in our benchmarks folder. MACCROBAT2020 = 200 PMC case reports; 41 entity types; span only.
+MACCROBAT,document,Sign_symptom,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Medication,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Diagnostic_procedure,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Therapeutic_procedure,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Lab_value,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Biological_structure,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Biological_attribute,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Detailed_description,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Dosage,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Administration,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Frequency,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Duration,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Severity,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Outcome,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Clinical_event,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Activity,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,History,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Family_history,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Personal_background,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Occupation,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Subject,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Age,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Sex,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Date,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Time,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Nonbiological_location,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Area,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Distance,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Height,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Weight,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Mass,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Volume,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Color,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Shape,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Texture,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Quantitative_concept,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Qualitative_concept,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Coreference,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Other_entity,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
+MACCROBAT,document,Other_event,no,,no,,200,,,singh-aditya/MACCROBAT_biomedical_ner,
